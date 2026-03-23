@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SÈNE LUXE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <!-- Logo -->
+  <div class="logo">
+    <img src="image/WhatsApp Image 2026-03-12 at 18.45.37.jpeg" alt="SÈNE LUXE" class="logo-img">
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+    <button onclick="searchProduct()">Recherche</button>
+  </div>
+
+  <!-- Menus de droite -->
+  <div class="header-right">
+
+    <!-- Se connecter -->
+    <div class="user-menu">
+      <button id="loginBtn">
+        <span>Se connecter</span>
+        <svg width="16" height="16"><!-- icône utilisateur --></svg>
+      </button>
+      <div id="loginDropdown" class="dropdown-content hidden">
+  <ul>
+<li onclick="redirectToLogin('compte.html')"><span>👤</span> Votre compte</li>
+<li onclick="redirectToLogin('commandes.html')"><span>📦</span> Vos commandes</li>
+<li onclick="redirectToLogin('favoris.html')"><span>❤️</span> Favoris</li>
+</ul>
+</div>
+      </div>
+    </div>
+
+    <!-- Aide -->
+    <div class="user-menu">
+      <button id="helpBtn">
+        <span>Aide</span>
+        <svg width="12" height="12"><!-- petite flèche --></svg>
+      </button>
+      <div id="helpDropdown" class="dropdown-content hidden">
+        <ul>
+          <li>❓ Centre d'assistance</li>
+          <li>📦 Passer une commande</li>
+          <li>💳 Payer une commande</li>
+          <li>🚚 Suivre votre colis</li>
+          <li>❌ Annuler des commandes</li>
+          <li>↩️ Faire un retour</li>
+          <li><a href="https://tawk.to/chat/ID_DE_TAWKTO" target="_blank">💬 Chat en direct</a></li>
+          <li><a href="https://wa.me/76 932 68 02_WHATSAPP" target="_blank">📱 WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Panier -->
+    <div class="user-menu">
+      <button id="cartBtn">
+        <span>🛒 Panier (<span id="cart-count">0</span>)</span>
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 18c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm10 0c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm-13.813-2l1.814-8h13.85l-2.313 5.75h-10.762z"/></svg>
+      </button>
+      <div id="cartDropdown" class="dropdown-content hidden">
+        <ul>
+          <li><span>❓</span> <strong>Centre d'assistance</strong><br><small>Guide du service client</small></li>
+          <li><span>📞</span> <strong>Commandez au</strong><br><small>76 932 68 02</small></li>
+          <li><span>🏪</span> <strong>Vendez sur SENE LUXE</strong><br><small>Ouvrez votre shop ici</small></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+
+<!-- Popup connexion Sene Luxe -->
+<div class="overlay" id="overlay"></div>
+
+<div class="login-popup" id="loginPopup">
+  <h2>Connexion Sène Luxe</h2>
+  <form>
+    <input type="email" placeholder="E-mail" required>
+    <input type="password" placeholder="Mot de passe" required>
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
+
+<!-- Bannière Hero -->
+<section class="hero">
+  <img src="image/WhatsApp Image 2026-03-12 at 18.45.37 (1).jpeg" alt="SÈNE LUXE">
+  <div class="hero-text">
+    <h1>Bienvenue chez SÈNE LUXE</h1>
+    <button onclick="scrollToProducts()">Acheter maintenant</button>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- Menu latéral -->
+  <aside class="menu">
+    <ul>
+      <li onclick="filterCategory('all')">Accueil</li>
+      <li onclick="filterCategory('maroquinerie')">Maroquinerie</li>
+      <li onclick="filterCategory('chaussures')">Chaussures</li>
+      <li onclick="filterCategory('vetements')">Vêtements</li>
+      <li onclick="filterCategory('accessoires')">Accessoires</li>
+      <li onclick="filterCategory('premium')">Produits premium</li>
+    </ul>
+  </aside>
+
+  <!-- Produits -->
+  <section class="products">
+    <!-- Exemple catégorie : Maroquinerie -->
+    <!-- ===== Maroquinerie ===== -->
+<div class="category" data-category="maroquinerie">
+  <h2>Maroquinerie</h2>
+  <div class="products-grid">
+    <div class="product">
+      <img src="images/sac-main.jpg" alt="Sac à main">
+      <h3>Sac à main</h3>
+      <button onclick="addToCart('Sac à main')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/sac-dos.jpg" alt="Sac à dos">
+      <h3>Sac à dos</h3>
+      <button onclick="addToCart('Sac à dos')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/portefeuille.jpg" alt="Portefeuille">
+      <h3>Portefeuille</h3>
+      <button onclick="addToCart('Portefeuille')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/porte-carte.jpg" alt="Porte-cartes">
+      <h3>Porte-cartes</h3>
+      <button onclick="addToCart('Porte-cartes')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/porte-document.jpg" alt="Porte-document">
+      <h3>Porte-document</h3>
+      <button onclick="addToCart('Porte-document')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/pochettes.jpg" alt="Pochettes">
+      <h3>Pochettes</h3>
+      <button onclick="addToCart('Pochettes')">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Chaussures ===== -->
+<div class="category" data-category="chaussures">
+  <h2>Chaussures</h2>
+  <div class="products-grid">
+    <div class="product">
+      <img src="images/chaussures-habillées.jpg" alt="Chaussures habillées">
+      <h3>Chaussures habillées</h3>
+      <button onclick="addToCart('Chaussures habillées')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/sneakers-de-luxe.jpg" alt="Sneakers de luxe">
+      <h3>Sneakers de luxe</h3>
+      <button onclick="addToCart('Sneakers de luxe')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/sandales.jpg" alt="Sandales">
+      <h3>Sandales</h3>
+      <button onclick="addToCart('Sandales')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/mocassins.jpg" alt="Mocassins">
+      <h3>Mocassins</h3>
+      <button onclick="addToCart('Mocassins')">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Vêtements ===== -->
+<div class="category" data-category="vetements">
+  <h2>Vêtements</h2>
+  <div class="products-grid">
+    <div class="product">
+      <img src="images/polos.jpg" alt="Polos">
+      <h3>Polos</h3>
+      <button onclick="addToCart('Polos')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/t-shirts.jpg" alt="T-shirts">
+      <h3>T-shirts</h3>
+      <button onclick="addToCart('T-shirts')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/vestes.jpg" alt="Vestes">
+      <h3>Vestes</h3>
+      <button onclick="addToCart('Vestes')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/costumes.jpg" alt="Costumes">
+      <h3>Costumes</h3>
+      <button onclick="addToCart('Costumes')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/casquettes.jpg" alt="Casquettes">
+      <h3>Casquettes</h3>
+      <button onclick="addToCart('Casquettes')">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Accessoires ===== -->
+<div class="category" data-category="accessoires">
+  <h2>Accessoires</h2>
+  <div class="products-grid">
+    <div class="product">
+      <img src="images/ceinture-en-cuir.jpg" alt="Ceinture en cuir">
+      <h3>Ceinture en cuir</h3>
+      <button onclick="addToCart('Ceinture en cuir')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/lunettes-photogry-de-soleil.jpg" alt="Lunettes de soleil">
+      <h3>Lunettes de soleil</h3>
+      <button onclick="addToCart('Lunettes de soleil')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/montres.jpg" alt="Montres">
+      <h3>Montres</h3>
+      <button onclick="addToCart('Montres')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/bracelets.jpg" alt="Bracelets">
+      <h3>Bracelets</h3>
+      <button onclick="addToCart('Bracelets')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/porte-clés.jpg" alt="Porte-clés">
+      <h3>Porte-clés</h3>
+      <button onclick="addToCart('Porte-clés')">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Produits premium ===== -->
+<div class="category" data-category="premium">
+  <h2>Produits premium</h2>
+  <div class="products-grid">
+    <div class="product">
+      <img src="images/valise-de-voyage.jpg" alt="Valise de voyage">
+      <h3>Valise de voyage</h3>
+      <button onclick="addToCart('Valise de voyage')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/parfums.jpg" alt="Parfums">
+      <h3>Parfums</h3>
+      <button onclick="addToCart('Parfums')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/montres-de-luxe.jpg" alt="Montres de luxe">
+      <h3>Montres de luxe</h3>
+      <button onclick="addToCart('Montres de luxe')">Ajouter au panier</button>
+    </div>
+    <div class="product">
+      <img src="images/accessoires-automobiles.jpg" alt="Accessoires automobiles">
+      <h3>Accessoires automobiles</h3>
+      <button onclick="addToCart('Accessoires automobiles')">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+  </section>
+
+</div>
+
+<!-- Panier sous forme de liste -->
+<h2>Panier</h2>
+<ul id="cart"></ul>
+<button onclick="clearCart()">Vider le panier</button>
+
+<script src="script.js"></script>
+</body>
+</html>
